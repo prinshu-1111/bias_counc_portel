@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - BIAS Portal</title>
+    <link rel="stylesheet" href="../css/auth.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(59,130,246,0.05) !important;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 2.5rem;
+            position: relative;
+        }
+        .back-button {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(59, 130, 246, 0.9);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .back-button:hover {
+            background: rgba(59, 130, 246, 1);
+            transform: translateY(-1px);
+        }
+        .input-group {
+            transition: all 0.3s ease;
+        }
+        .input-group:hover {
+            transform: translateY(-2px);
+        }
+        .input-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .auth-btn {
+            transition: all 0.3s ease;
+        }
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        .auth-header p {
+            color: black !important;
+            font-weight: bold;
+        }
+        .auth-footer p {
+            color: black !important;
+            font-weight: bold;
+        }
+        .auth-footer a {
+            color: red !important;
+            font-weight: bold;
+            text-decoration: underline !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <a href="../index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Home
+            </a>
+            <div class="auth-header">
+                <img src="https://via.placeholder.com/60x60/1e3a8a/ffffff?text=BIAS" alt="BIAS Logo">
+                <h1>Student Login</h1>
+                <p>Access your counselling dashboard</p>
+            </div>
+            
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="studentId" name="studentId" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <span class="btn-text">Login</span>
+                    <span class="btn-loading" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> Logging in...
+                    </span>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="student-signup.html">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(fieldId) {
+            const passwordField = document.getElementById(fieldId);
+            const toggleBtn = passwordField.parentElement.querySelector('.toggle-password i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleBtn.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                toggleBtn.className = 'fas fa-eye';
+            }
+        }
+
+        // Initialize student data
+        function initializeStudentData() {
+            const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            if (existingUsers.length === 0) {
+                const sampleUsers = [
+                    { id: 'BIAS123456', firstName: 'Rahul', lastName: 'Sharma', email: 'rahul.sharma@gmail.com', phone: '9876543210', password: 'rahul@123', averageMarks: '86.89', allocatedBranch: 'B.Tech CSE', preferredBranch: 'B.Tech CSE' },
+                    { id: 'BIAS789012', firstName: 'Priya', lastName: 'Patel', email: 'priya.patel@gmail.com', phone: '9876543211', password: 'priya@123', averageMarks: '82.45', allocatedBranch: 'B.Tech ECE', preferredBranch: 'B.Tech ECE' },
+                    { id: 'BIAS345678', firstName: 'Amit', lastName: 'Kumar', email: 'amit.kumar@gmail.com', phone: '9876543212', password: 'amit@123', averageMarks: '78.60', allocatedBranch: 'BCA', preferredBranch: 'BCA' },
+                    { id: 'BIAS901234', firstName: 'Sneha', lastName: 'Gupta', email: 'sneha.gupta@gmail.com', phone: '9876543213', password: 'sneha@123', averageMarks: '91.20', allocatedBranch: 'B.Tech CSE', preferredBranch: 'B.Tech CSE' },
+                    { id: 'BIAS567890', firstName: 'Vikash', lastName: 'Singh', email: 'vikash.singh@gmail.com', phone: '9876543214', password: 'vikash@123', averageMarks: '84.75', allocatedBranch: 'B.Tech ECE', preferredBranch: 'B.Tech ECE' }
+                ];
+                localStorage.setItem('registeredUsers', JSON.stringify(sampleUsers));
+            }
+        }
+
+        // Check for auto-login from signup
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeStudentData();
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('autoLogin') === 'true') {
+                // Show auto-login message
+                const message = document.createElement('div');
+                message.className = 'auto-login-message';
+                message.innerHTML = '<i class="fas fa-check-circle"></i> Registration successful! Logging you in...';
+                message.style.cssText = 'background: #10b981; color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; text-align: center;';
+                
+                const form = document.getElementById('loginForm');
+                form.parentNode.insertBefore(message, form);
+                
+                // Store a sample student name for auto-login demo
+                localStorage.setItem('currentStudentName', 'Rahul Sharma');
+                
+                // Auto-redirect to dashboard after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'student-dashboard.html';
+                }, 2000);
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('studentId').value;
+            const password = document.getElementById('password').value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+            
+            // Validate login
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const user = registeredUsers.find(u => `${u.firstName} ${u.lastName}` === studentId);
+            
+            if (user && password === user.password) {
+                // Store current student name for dashboard
+                localStorage.setItem('currentStudentName', studentId);
+                
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'flex';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    window.location.href = 'student-dashboard.html';
+                }, 2000);
+            } else {
+                alert(`Invalid credentials. Try: Name='Rahul Sharma', Password='rahul@123'`);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birla Institute of Applied Sciences - Student Counselling Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>BIAS Portal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#branches">Branches</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Login <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="pages/student-login.html">Student Login</a>
+                        <a href="pages/admin-login.html">Admin Login</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Birla Institute of Applied Sciences</h1>
+            <h2 class="hero-subtitle">Student Counselling Portal</h2>
+            <p class="hero-description">Empowering students through personalized guidance and comprehensive counselling services</p>
+            <div class="hero-buttons">
+                <a href="pages/student-signup.html" class="btn btn-primary">Get Started</a>
+                <a href="#services" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Students Counselled</p>
+            </div>
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Expert Counsellors</p>
+            </div>
+            <div class="stat-item">
+                <h3>95%</h3>
+                <p>Success Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Counselling Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Guidance</h3>
+                    <p>Personalized academic planning and course selection assistance</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Career Counselling</h3>
+                    <p>Professional career guidance and industry insights</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Mental Health Support</h3>
+                    <p>Psychological counselling and wellness programs</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Group Sessions</h3>
+                    <p>Interactive group counselling and peer support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section id="branches" class="branches" style="padding: 50px 0;">
+        <div class="container">
+            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 1.5rem;">Academic Branches</h2>
+            
+            <h3 style="color: #059669; margin: 1rem 0 0.5rem 0; font-size: 1.2rem;">Currently Available Courses</h3>
+            <div class="branches-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="branch-card" data-branch="cse" style="padding: 0.6rem;">
+                    <div class="branch-icon" style="width: 35px; height: 35px; font-size: 1.2rem; margin: 0 auto 0.3rem;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 style="font-size: 0.9rem; margin-bottom: 0.3rem;">B.Tech CSE</h3>
+                    <p style="font-size: 0.75rem; margin-bottom: 0.5rem;">Software Development, AI, ML</p>
+                    <a href="pages/branch-details.html?branch=cse" class="branch-link" style="padding: 3px 10px; font-size: 0.75rem;">Explore</a>
+                </div>
+                <div class="branch-card" data-branch="cse-le" style="padding: 0.6rem;">
+                    <div class="branch-icon" style="width: 35px; height: 35px; font-size: 1.2rem; margin: 0 auto 0.3rem;">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 style="font-size: 0.9rem; margin-bottom: 0.3rem;">B.Tech CSE - LE</h3>
+                    <p style="font-size: 0.75rem; margin-bottom: 0.5rem;">Direct 2nd Year for Diploma</p>
+                    <a href="pages/branch-details.html?branch=cse-le" class="branch-link" style="padding: 3px 10px; font-size: 0.75rem;">Explore</a>
+                </div>
+                <div class="branch-card" data-branch="ece" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">B.Tech ECE</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Circuit Design, IoT</p>
+                    <a href="pages/branch-details.html?branch=ece" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+                <div class="branch-card" data-branch="ece-le" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">B.Tech ECE - LE</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Direct 2nd Year for Diploma</p>
+                    <a href="pages/branch-details.html?branch=ece-le" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+                <div class="branch-card" data-branch="bca" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">BCA</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Programming, Web Dev</p>
+                    <a href="pages/branch-details.html?branch=bca" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+                <div class="branch-card" data-branch="mca" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">MCA</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Advanced Programming</p>
+                    <a href="pages/branch-details.html?branch=mca" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+            </div>
+            
+            <h3 style="color: #f59e0b; margin: 1rem 0 0.5rem 0; font-size: 1.2rem;">Proposed for Future</h3>
+            <div class="branches-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                <div class="branch-card future-branch" data-branch="ee" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">B.Tech EE</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Power Systems</p>
+                    <a href="pages/branch-details.html?branch=ee" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+                <div class="branch-card future-branch" data-branch="me" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">B.Tech ME</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Manufacturing</p>
+                    <a href="pages/branch-details.html?branch=me" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+                <div class="branch-card future-branch" data-branch="it" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">B.Tech IT</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Networks, Security</p>
+                    <a href="pages/branch-details.html?branch=it" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+                <div class="branch-card future-branch" data-branch="civil" style="padding: 1rem;">
+                    <div class="branch-icon" style="width: 50px; height: 50px; font-size: 1.5rem; margin: 0 auto 0.5rem;">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">B.Tech Civil</h3>
+                    <p style="font-size: 0.8rem; margin-bottom: 0.8rem;">Construction</p>
+                    <a href="pages/branch-details.html?branch=civil" class="branch-link" style="padding: 4px 12px; font-size: 0.8rem;">Explore</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Student Testimonials</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <div class="testimonial-content">
+                        <p>"The counselling services at BIAS helped me choose the right career path. The mentors are incredibly supportive and knowledgeable."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/60x60/4f46e5/ffffff?text=A" alt="Student">
+                            <div>
+                                <h4>Ananya Sharma</h4>
+                                <span>Computer Science, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testimonial-content">
+                        <p>"The personalized guidance I received helped me overcome academic challenges and excel in my studies."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/60x60/059669/ffffff?text=R" alt="Student">
+                            <div>
+                                <h4>Rahul Patel</h4>
+                                <span>Mechanical Engineering, 2022</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="testimonial-content">
+                        <p>"The mental health support and stress management sessions were life-changing for me during exam periods."</p>
+                        <div class="testimonial-author">
+                            <img src="https://via.placeholder.com/60x60/dc2626/ffffff?text=P" alt="Student">
+                            <div>
+                                <h4>Priya Singh</h4>
+                                <span>Electronics Engineering, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-navigation">
+                <button class="testimonial-nav prev" onclick="changeSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="testimonial-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+                <button class="testimonial-nav next" onclick="changeSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Birla Institute of Applied Sciences</h2>
+                    <p>Established in 1995, Birla Institute of Applied Sciences has been at the forefront of technical education and student development. Our comprehensive counselling portal ensures every student receives personalized guidance for their academic and professional journey.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Online Support</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Expert Counsellors</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Personalized Sessions</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/500x400/1e3a8a/ffffff?text=BIAS+Campus" alt="Campus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Birla Institute Campus, Tech City, India - 110001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 11 2345 6789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>counselling@bias.edu.in</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Birla Institute</h3>
+                    <p>Empowering students through quality education and comprehensive counselling services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#branches">Branches</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Academic Guidance</a></li>
+                        <li><a href="#">Career Counselling</a></li>
+                        <li><a href="#">Mental Health</a></li>
+                        <li><a href="#">Group Sessions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +91 11 2345 6789</p>
+                    <p><i class="fas fa-envelope"></i> info@bias.edu.in</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Tech City, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Birla Institute of Applied Sciences. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot" id="chatbot">
+            <div class="chatbot-header">
+                <h4>BIAS Assistant</h4>
+                <button onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="bot-message">
+                    <p>Hello! How can I help you today?</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Type your message...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Details - BIAS Portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            height: 100vh; 
+            overflow: hidden; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .branch-detail {
+            height: 100vh;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .branch-header {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .branch-icon-large {
+            font-size: 1.8rem;
+            color: #3b82f6;
+            margin-bottom: 0.2rem;
+        }
+        .branch-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.2rem;
+        }
+        .branch-subtitle {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            flex: 1;
+            margin-bottom: 0.5rem;
+        }
+        .content-card {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            font-size: 0.8rem;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .content-card ul {
+            padding-left: 1rem;
+            margin: 0;
+        }
+        .content-card li {
+            margin-bottom: 0.1rem;
+            font-size: 0.75rem;
+        }
+        .content-card p {
+            margin: 0;
+            line-height: 1.3;
+            font-size: 0.75rem;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #3b82f6;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="branch-detail">
+        <div class="detail-container">
+            <div class="branch-header">
+                <div class="branch-icon-large" id="branchIcon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h1 class="branch-title" id="branchTitle">Computer Science Engineering</h1>
+                <p class="branch-subtitle" id="branchSubtitle">Building the future through technology and innovation</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-bullseye"></i>
+                        Course Overview
+                    </h3>
+                    <div id="courseOverview">
+                        <p>Computer Science Engineering focuses on the design and development of computer systems, software applications, and computational solutions.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-briefcase"></i>
+                        Career Opportunities
+                    </h3>
+                    <div id="careerOpportunities">
+                        <ul>
+                            <li>Software Developer</li>
+                            <li>Data Scientist</li>
+                            <li>AI/ML Engineer</li>
+                            <li>Cybersecurity Specialist</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-users"></i>
+                        Ideal for Students Who
+                    </h3>
+                    <div id="idealStudents">
+                        <ul>
+                            <li>Love problem-solving and logical thinking</li>
+                            <li>Are interested in technology and innovation</li>
+                            <li>Enjoy mathematics and analytical subjects</li>
+                            <li>Want to create software and applications</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        Future Scope
+                    </h3>
+                    <div id="futureScope">
+                        <p>Excellent growth prospects in emerging technologies like AI, Machine Learning, Blockchain, and Cloud Computing with high demand globally.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="../index.html#branches" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Branches
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const branchData = {
+            cse: {
+                title: "Computer Science Engineering",
+                subtitle: "Building the future through technology and innovation",
+                icon: "fas fa-laptop-code",
+                overview: "Computer Science Engineering focuses on the design and development of computer systems, software applications, and computational solutions. Students learn programming, algorithms, data structures, and system design.",
+                careers: ["Software Developer", "Data Scientist", "AI/ML Engineer", "Cybersecurity Specialist", "Full Stack Developer", "DevOps Engineer"],
+                ideal: ["Love problem-solving and logical thinking", "Are interested in technology and innovation", "Enjoy mathematics and analytical subjects", "Want to create software and applications", "Have strong analytical skills"],
+                scope: "Excellent growth prospects in emerging technologies like AI, Machine Learning, Blockchain, and Cloud Computing with high demand globally. Average salary ranges from ₹6-25 LPA."
+            },
+            ece: {
+                title: "Electronics & Communication Engineering",
+                subtitle: "Connecting the world through electronic innovations",
+                icon: "fas fa-microchip",
+                overview: "Electronics & Communication Engineering deals with electronic devices, circuits, communication equipment, and systems. Students learn about semiconductors, signal processing, and wireless communication.",
+                careers: ["Electronics Engineer", "Telecommunications Engineer", "VLSI Designer", "Embedded Systems Engineer", "RF Engineer", "Network Engineer"],
+                ideal: ["Are fascinated by electronic gadgets and circuits", "Enjoy physics and mathematics", "Want to work with communication systems", "Are interested in hardware design", "Like hands-on technical work"],
+                scope: "Growing demand in telecommunications, IoT, 5G technology, and consumer electronics. Opportunities in both hardware and software domains. Average salary ranges from ₹5-20 LPA."
+            },
+            ee: {
+                title: "Electrical Engineering",
+                subtitle: "Powering the world with electrical innovations",
+                icon: "fas fa-bolt",
+                overview: "Electrical Engineering focuses on electrical systems, power generation, transmission, and control systems. Students learn about motors, generators, power electronics, and automation.",
+                careers: ["Electrical Engineer", "Power Systems Engineer", "Control Systems Engineer", "Automation Engineer", "Renewable Energy Engineer", "Project Manager"],
+                ideal: ["Are interested in power systems and energy", "Enjoy working with electrical circuits", "Want to contribute to sustainable energy", "Like problem-solving in technical domains", "Are interested in automation and control"],
+                scope: "High demand in power sector, renewable energy, electric vehicles, and industrial automation. Government and private sector opportunities. Average salary ranges from ₹4-18 LPA."
+            },
+            me: {
+                title: "Mechanical Engineering",
+                subtitle: "Engineering the mechanical world around us",
+                icon: "fas fa-cogs",
+                overview: "Mechanical Engineering involves design, manufacturing, and maintenance of mechanical systems. Students learn about thermodynamics, fluid mechanics, materials science, and manufacturing processes.",
+                careers: ["Mechanical Engineer", "Design Engineer", "Manufacturing Engineer", "Automotive Engineer", "Robotics Engineer", "Quality Control Engineer"],
+                ideal: ["Love working with machines and mechanical systems", "Are interested in design and manufacturing", "Enjoy physics and applied mathematics", "Want to work in automotive or aerospace", "Like hands-on engineering work"],
+                scope: "Opportunities in automotive, aerospace, manufacturing, and robotics. Growing demand in automation and sustainable technologies. Average salary ranges from ₹4-16 LPA."
+            },
+            it: {
+                title: "Information Technology",
+                subtitle: "Managing and securing digital information systems",
+                icon: "fas fa-server",
+                overview: "Information Technology focuses on computer systems, networks, databases, and information security. Students learn about system administration, network management, and cybersecurity.",
+                careers: ["IT Consultant", "Network Administrator", "Database Administrator", "Cybersecurity Analyst", "System Analyst", "IT Project Manager"],
+                ideal: ["Are interested in computer networks and systems", "Want to work with databases and servers", "Are concerned about cybersecurity", "Like troubleshooting technical issues", "Want to manage IT infrastructure"],
+                scope: "High demand in IT services, cybersecurity, cloud computing, and digital transformation. Excellent growth in consulting and management roles. Average salary ranges from ₹5-22 LPA."
+            },
+            civil: {
+                title: "Civil Engineering",
+                subtitle: "Building the infrastructure of tomorrow",
+                icon: "fas fa-building",
+                overview: "Civil Engineering involves planning, designing, and constructing infrastructure projects like buildings, roads, bridges, and water systems. Students learn about structural design, construction management, and urban planning.",
+                careers: ["Civil Engineer", "Structural Engineer", "Construction Manager", "Urban Planner", "Environmental Engineer", "Project Coordinator"],
+                ideal: ["Are interested in construction and infrastructure", "Want to contribute to urban development", "Enjoy working on large-scale projects", "Like combining creativity with engineering", "Are interested in sustainable development"],
+                scope: "Growing opportunities in smart cities, infrastructure development, and sustainable construction. Government and private sector demand. Average salary ranges from ₹3-15 LPA."
+            },
+            "cse-le": {
+                title: "B.Tech CSE - Lateral Entry",
+                subtitle: "Direct admission to 2nd year for diploma holders",
+                icon: "fas fa-laptop-code",
+                overview: "Lateral Entry program for diploma holders in Computer Science/IT. Students join directly in 2nd year of B.Tech CSE program. Covers advanced programming, software engineering, and emerging technologies.",
+                careers: ["Software Developer", "Full Stack Developer", "Data Scientist", "AI/ML Engineer", "DevOps Engineer", "System Analyst"],
+                ideal: ["Have completed diploma in CSE/IT/Electronics", "Want to upgrade to B.Tech degree", "Are passionate about programming", "Seek better career opportunities", "Want to specialize in advanced technologies"],
+                scope: "Excellent career growth with B.Tech degree. Higher salary prospects and better job opportunities compared to diploma. Average salary ranges from ₹6-25 LPA."
+            },
+            "ece-le": {
+                title: "B.Tech ECE - Lateral Entry",
+                subtitle: "Direct admission to 2nd year for diploma holders",
+                icon: "fas fa-microchip",
+                overview: "Lateral Entry program for diploma holders in Electronics/ECE. Students join directly in 2nd year of B.Tech ECE program. Focuses on advanced electronics, communication systems, and VLSI design.",
+                careers: ["Electronics Engineer", "VLSI Designer", "Embedded Systems Engineer", "RF Engineer", "Telecommunications Engineer", "Hardware Engineer"],
+                ideal: ["Have completed diploma in ECE/Electronics/EEE", "Want to upgrade to B.Tech degree", "Are interested in advanced electronics", "Seek specialization in communication systems", "Want better career prospects"],
+                scope: "Growing demand in electronics industry, IoT, and 5G technology. Better opportunities with B.Tech qualification. Average salary ranges from ₹5-20 LPA."
+            },
+            bca: {
+                title: "BCA (Bachelor of Computer Applications)",
+                subtitle: "Foundation in computer applications and programming",
+                icon: "fas fa-desktop",
+                overview: "BCA is a 3-year undergraduate program focusing on computer applications, programming languages, database management, and web development. Ideal for students from any stream interested in IT.",
+                careers: ["Software Developer", "Web Developer", "Database Administrator", "System Analyst", "IT Support Specialist", "Application Developer"],
+                ideal: ["Are from any academic background", "Want to enter IT field", "Are interested in programming and applications", "Prefer shorter duration course", "Want practical computer skills"],
+                scope: "Good entry point into IT industry. Can pursue MCA for higher studies. Growing demand in software development and IT services. Average salary ranges from ₹3-12 LPA."
+            },
+            mca: {
+                title: "MCA (Master of Computer Applications)",
+                subtitle: "Advanced computer applications and software engineering",
+                icon: "fas fa-code",
+                overview: "MCA is a 2-year postgraduate program for advanced study in computer applications, software engineering, and system development. Ideal for BCA/B.Sc graduates wanting specialization.",
+                careers: ["Senior Software Developer", "Software Architect", "Project Manager", "System Designer", "Technical Lead", "Research Analyst"],
+                ideal: ["Have completed BCA/B.Sc in relevant field", "Want advanced knowledge in computer applications", "Seek leadership roles in IT", "Are interested in research and development", "Want higher salary prospects"],
+                scope: "Excellent career prospects with postgraduate qualification. Leadership and management opportunities. High demand in software industry. Average salary ranges from ₹8-30 LPA."
+            }
+        };
+
+        function loadBranchDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const branch = urlParams.get('branch') || 'cse';
+            const data = branchData[branch];
+
+            if (data) {
+                document.getElementById('branchTitle').textContent = data.title;
+                document.getElementById('branchSubtitle').textContent = data.subtitle;
+                document.getElementById('branchIcon').innerHTML = `<i class="${data.icon}"></i>`;
+                document.getElementById('courseOverview').innerHTML = `<p>${data.overview}</p>`;
+                document.getElementById('careerOpportunities').innerHTML = `<ul>${data.careers.map(career => `<li>${career}</li>`).join('')}</ul>`;
+                document.getElementById('idealStudents').innerHTML = `<ul>${data.ideal.map(point => `<li>${point}</li>`).join('')}</ul>`;
+                document.getElementById('futureScope').innerHTML = `<p>${data.scope}</p>`;
+                document.title = `${data.title} - BIAS Portal`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadBranchDetails);
+    </script>
+</body>
+</html>

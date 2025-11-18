@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - BIAS Portal</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>BIAS Portal</h2>
+                <p>Student Dashboard</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link active"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#counsellors" class="nav-link"><i class="fas fa-users"></i> Counsellors</a></li>
+                <li><a href="#status" class="nav-link"><i class="fas fa-chart-line"></i> Status</a></li>
+                <li><a href="#payment" class="nav-link"><i class="fas fa-credit-card"></i> Payment</a></li>
+                <li><a href="#profile" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Welcome, <span id="studentName">Student</span></h1>
+                <button class="download-btn" onclick="downloadStudentDetails()">
+                    <i class="fas fa-download"></i> Download Details
+                </button>
+            </header>
+
+            <div class="content-section active" id="overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Sessions Completed</h3>
+                        <p class="stat-number">3</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Pending Sessions</h3>
+                        <p class="stat-number">2</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Assigned Counsellor</h3>
+                        <p class="stat-number">Dr. Sarah Wilson</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="counsellors">
+                <h2>Available Counsellors</h2>
+                <div class="counsellors-grid" id="counsellorsList"></div>
+            </div>
+
+            <div class="content-section" id="status">
+                <h2>Counselling Status</h2>
+                <div class="status-card">
+                    <h3>Current Position: #15 in queue</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <p>Status: In Progress - Academic Guidance Phase</p>
+                </div>
+            </div>
+
+            <div class="content-section" id="payment">
+                <h2>Payment Options</h2>
+                <div class="payment-cards">
+                    <div class="payment-card">
+                        <h3>Counselling Fee</h3>
+                        <p class="price">₹2,000</p>
+                        <button class="pay-btn" onclick="window.location.href='payment.html'">Pay Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="profile">
+                <h2>Profile Details</h2>
+                <div class="profile-details" id="profileDetails"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - BIAS Portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .payment-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .back-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        h1 { color: #1e3a8a; text-align: center; }
+        .payment-methods {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .payment-method {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .payment-method:hover, .payment-method.selected {
+            border-color: #3b82f6;
+            background: #f0f9ff;
+        }
+        .method-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .payment-details {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .payment-details.active { display: block; }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 6px;
+        }
+        .pay-btn {
+            width: 100%;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .pay-btn:hover { background: #059669; }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <a href="student-dashboard.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+        
+        <h1>Payment Gateway</h1>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h3>Counselling Fee: ₹2,000</h3>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-method" onclick="selectMethod('upi')">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <h3>UPI Payment</h3>
+                        <p>Pay using GPay, PhonePe, Paytm</p>
+                    </div>
+                </div>
+                <div class="payment-details" id="upi-details">
+                    <div class="detail-item">
+                        <span>UPI ID:</span>
+                        <strong>bias.counselling@okaxis</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Phone Number:</span>
+                        <strong>+91 9876543210</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-method" onclick="selectMethod('bank')">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div>
+                        <h3>Bank Transfer</h3>
+                        <p>Direct bank account transfer</p>
+                    </div>
+                </div>
+                <div class="payment-details" id="bank-details">
+                    <div class="detail-item">
+                        <span>Account Name:</span>
+                        <strong>BIAS Counselling Portal</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Account Number:</span>
+                        <strong>+91 9876543210</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>IFSC Code:</span>
+                        <strong>AXIS0001234</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="pay-btn" onclick="processPayment()">
+            <i class="fas fa-credit-card"></i> Proceed to Pay ₹2,000
+        </button>
+    </div>
+
+    <script>
+        let selectedMethod = '';
+
+        function selectMethod(method) {
+            // Remove previous selections
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelectorAll('.payment-details').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Select current method
+            event.currentTarget.classList.add('selected');
+            document.getElementById(method + '-details').classList.add('active');
+            selectedMethod = method;
+        }
+
+        function processPayment() {
+            if (!selectedMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            alert('Payment initiated! Processing...');
+            setTimeout(() => {
+                const counsellor = localStorage.getItem('selectedCounsellor') || 'Counsellor';
+                localStorage.setItem('paymentCompleted', 'true');
+                alert(`Payment successful! You can now call ${counsellor} for counselling.`);
+                
+                // Show call button
+                const callBtn = document.createElement('button');
+                callBtn.innerHTML = `<i class="fas fa-phone"></i> Call ${counsellor} Now`;
+                callBtn.style.cssText = 'width:100%; background:#10b981; color:white; border:none; padding:1rem; border-radius:10px; font-size:1.1rem; margin-top:1rem; cursor:pointer;';
+                callBtn.onclick = () => {
+                    alert(`Connecting to ${counsellor}... Please wait for the call.`);
+                    setTimeout(() => {
+                        alert(`Connected! You are now in a counselling session with ${counsellor}.`);
+                    }, 2000);
+                };
+                
+                document.querySelector('.payment-container').appendChild(callBtn);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

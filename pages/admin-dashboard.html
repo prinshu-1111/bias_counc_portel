@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BIAS Portal</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar admin-sidebar">
+            <div class="sidebar-header">
+                <h2>BIAS Portal</h2>
+                <p>Admin Dashboard</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                <li><a href="#students" class="nav-link"><i class="fas fa-graduation-cap"></i> Students</a></li>
+                <li><a href="#counsellors" class="nav-link"><i class="fas fa-users"></i> Counsellors</a></li>
+                <li><a href="#analytics" class="nav-link"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <div class="header-stats">
+                    <span class="live-indicator">🟢 Live</span>
+                </div>
+            </header>
+
+            <div class="content-section active" id="overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Students</h3>
+                        <p class="stat-number">156</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Active Counsellors</h3>
+                        <p class="stat-number">8/10</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Pending Counselling</h3>
+                        <p class="stat-number">42</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Completed Today</h3>
+                        <p class="stat-number">18</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="students">
+                <h2>Students Available for Counselling</h2>
+                <div class="students-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Branch</th>
+                                <th>Status</th>
+                                <th>Assigned Counsellor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section" id="counsellors">
+                <h2>Counsellors Status</h2>
+                <div class="counsellors-grid" id="adminCounsellorsList"></div>
+            </div>
+
+            <div class="content-section" id="analytics">
+                <h2>Analytics & Reports</h2>
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <h3>Daily Sessions</h3>
+                        <p class="big-number">24</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Success Rate</h3>
+                        <p class="big-number">94%</p>
+                    </div>
+                </div>
+                
+                <div class="seats-section" style="margin-top: 2rem;">
+                    <h2>Real-Time Seat Availability</h2>
+                    <div class="seats-grid" id="seatsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

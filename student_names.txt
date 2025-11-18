@@ -1,0 +1,55 @@
+BIAS Portal - Login Details & Student Names
+==========================================
+
+ADMIN LOGIN CREDENTIALS:
+-----------------------
+Admin ID: admin
+Password: admin123
+Security Key: BIAS2024
+Login Page: admin-login.html
+
+STUDENT LOGIN:
+-------------
+Any Student ID from the list below
+Password: (any password works for demo)
+Login Page: student-login.html
+
+
+STUDENT NAMES LIST:
+==================
+
+1. Rahul Sharma (BIAS123456) - CSE
+2. Priya Patel (BIAS789012) - ECE
+3. Amit Kumar (BIAS345678) - BCA
+4. Sneha Gupta (BIAS901234) - CSE
+5. Vikash Singh (BIAS567890) - ECE
+6. Anita Rao (BIAS234567) - BCA
+7. Rohit Verma (BIAS678901) - CSE
+8. Kavya Nair (BIAS012345) - ECE
+9. Arjun Reddy (BIAS456789) - CSE
+10. Meera Joshi (BIAS890123) - ECE
+11. Karan Malhotra (BIAS321654) - BCA
+12. Pooja Agarwal (BIAS654987) - CSE
+13. Siddharth Jain (BIAS987321) - ECE
+14. Riya Kapoor (BIAS147258) - BCA
+15. Harsh Agrawal (BIAS258369) - CSE
+16. Divya Sinha (BIAS369147) - ECE
+17. Nikhil Bansal (BIAS741852) - BCA
+18. Shreya Mishra (BIAS852963) - CSE
+19. Varun Chopra (BIAS963741) - ECE
+20. Tanvi Bhatt (BIAS159357) - BCA
+21. Akash Tiwari (BIAS357951) - CSE
+22. Nisha Pandey (BIAS951753) - ECE
+23. Rohan Saxena (BIAS753159) - BCA
+24. Isha Kulkarni (BIAS486273) - CSE
+25. Yash Mehta (BIAS273486) - ECE
+
+Status Distribution:
+- In Progress: 8 students
+- Waiting: 11 students  
+- Completed: 6 students
+
+Branch Distribution:
+- CSE: 9 students
+- ECE: 8 students
+- BCA: 8 students
